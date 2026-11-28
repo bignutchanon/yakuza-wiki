@@ -258,11 +258,11 @@ export const GAMES: Game[] = [
       'คิริววางมือจากวงการมาเปิดสถานเลี้ยงเด็กกำพร้าริมทะเลที่โอกินาว่า ก่อนโครงการรีสอร์ตและกระสุนนัดหนึ่งกลางคามุโรโจจะลากเขากลับเข้าสู่ศึกของตระกูลโทโจอีกครั้ง — ฉบับรีมาสเตอร์ของเกมต้นฉบับปี 2009 เนื้อเรื่องเดียวกับ Yakuza Kiwami 3',
     mod: {
       status: 'released',
-      url: 'https://github.com/bignutchanon/yakuza3-thai-mod/releases/download/v1.0/Yakuza3-Thai-Mod-v1.0.zip',
+      url: 'https://github.com/bignutchanon/yakuza3-thai-mod/releases/download/v2.0/Yakuza3-Thai-Mod-v2.0.zip',
       nexus: 'https://www.nexusmods.com/yakuza3remastered/mods/273',
-      note: 'v1.0 (9 ก.ย. 2026) — รุ่นแรก แปลไทยทั้งเกม ลากโฟลเดอร์ทับโฟลเดอร์เกมจบ ไม่ต้องตั้ง Launch Options',
-      version: 'v1.0',
-      updated: '2026-09-09',
+      note: 'v2.0 (29 พ.ย. 2026) — อีเมลในโทรศัพท์ครบ 161 ฉบับ · ชื่อถนน/ย่านบนแผนที่ · ฟอนต์ไทยชุดใหม่ · ชื่อผู้พูดเป็นไทย · ทบทวนคำแปลตามบริบทฉาก · แก้เกมเด้งตอนเปิดหน้า Upgrade · ลากโฟลเดอร์ทับ ต้องแทนที่ครบ 9 ไฟล์ เซฟเดิมใช้ต่อได้',
+      version: 'v2.0',
+      updated: '2026-11-29',
     },
   },
   {
