@@ -231,11 +231,11 @@ export const GAMES: Game[] = [
       'คิริววางมือไปเปิดสถานเลี้ยงเด็กกำพร้าริมทะเล แต่โครงการรีสอร์ตทหารลากเขากลับเข้าสู่เกมการเมืองและเงาของชายที่หน้าเหมือนคนที่ตายไปแล้ว — รีเมคเต็มรูปแบบของ Yakuza 3 (2009) วางจำหน่ายคู่กับแคมเปญใหม่ Dark Ties',
     mod: {
       status: 'released',
-      url: 'https://github.com/bignutchanon/yakuza-kiwami3-thai-mod/releases/download/v1.3.4/YakuzaKiwami3-Thai-v1.3.4.zip',
+      url: 'https://github.com/bignutchanon/yakuza-kiwami3-thai-mod/releases/download/v1.3.5/YakuzaKiwami3-Thai-v1.3.5.zip',
       nexus: 'https://www.nexusmods.com/yakuzakiwami3/mods/372',
-      note: 'v1.3.4 (29 พ.ย. 2026) — สึบาสะแห่งไฮไซเกิร์ลส์พูดกับคิริวสุภาพขึ้น (ฉัน/คิริวซัง · กับพ่อแทนตัว "หนู" · คุยกันเองในแก๊งยังห้าวเหมือนเดิม) · ภาพตัวอักษรไทยเพิ่ม 23 ภาพตั้งแต่ v1.3.3 · ชุดม็อด 4 ไฟล์ (~730 MB) ติดตั้งทับได้เลย เซฟเดิมใช้ต่อได้',
-      version: 'v1.3.4',
-      updated: '2026-11-29',
+      note: 'v1.3.5 (30 พ.ย. 2026) — แก้ตัวหนังสือไทยเรียงเป็นแนวตั้ง ~385 ข้อความ (กล่องบทพูด · หน้า Tips · หน้าประวัติตัวละคร ฯลฯ) · สึบาสะพูดกับคิริวสุภาพขึ้นตั้งแต่ v1.3.4 · ชุดม็อด 4 ไฟล์ (~730 MB) ติดตั้งทับได้เลย เซฟเดิมใช้ต่อได้',
+      version: 'v1.3.5',
+      updated: '2026-11-30',
       trainer: {
         url: 'https://github.com/bignutchanon/yakuza-kiwami3-trainer/releases/download/plus57/YakuzaKiwami3_Trainer_Plus57.zip',
         note: 'Plus 57 (30 พ.ย. 2026) — ใหม่: โชงิชนะเสมอ และพูลชนะเสมอ · ตัวช่วยต่อสู้ (ไม่โดนตี เลือดไม่ลด ฮีท Dragon Boost Dark Awakening ตีทีเดียวตาย) เงิน ไอเทม แต้มฝึก มอร์นิ่งกลอรี่ มินิเกม Bad Boy Dragon · ปลดสกิลทั้งหมด กุญแจตู้ล็อกเกอร์ครบ ไอเทมไม่ลด เงินไม่ลด EXP เต็ม · ต้องมี .NET 8 Desktop Runtime',
