@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import { GAMES, gameById } from '@/data/games'
 import { POCKET_CIRCUIT_GUIDE_IDS } from '@/data/minigames'
 import { LogoMark } from '@/components/Logo'
+import { SIDE_PANELS_ENABLED } from '@/lib/site'
 
 // ชื่อย่อสำหรับเมนู — ตัด prefix/suffix ยาว ๆ ออก
 const shortTitle = (t: string): string =>
@@ -121,9 +122,11 @@ export default function Navbar() {
           <Link href="/report" className={navLinkClass('/report')}>
             รายงานปัญหา
           </Link>
-          <Link href="/support" className={navLinkClass('/support')}>
-            ♥ สนับสนุน
-          </Link>
+          {SIDE_PANELS_ENABLED && (
+            <Link href="/support" className={navLinkClass('/support')}>
+              ♥ สนับสนุน
+            </Link>
+          )}
         </nav>
       </div>
     </header>

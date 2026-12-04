@@ -17,6 +17,19 @@ export const CONTACT_EMAIL = 'yakuzathai.contact@gmail.com'
 export const GITHUB_URL = 'https://github.com/bignutchanon'
 /** หน้า GitHub Sponsors — ว่างไว้ = ซ่อนปุ่มในหน้า /support (ใส่ 'https://github.com/sponsors/bignutchanon' หลังโปรไฟล์ผ่านรีวิว) */
 export const GITHUB_SPONSORS_URL = ''
+/**
+ * แผงลอย Shopee affiliate (ขวา) + QR สนับสนุนผู้แปล (ซ้าย) ในหน้าแรก/หน้าเกม — false = ซ่อนทั้งคู่
+ * และหัวข้อ Shopee ใน /privacy + ประโยคใน /about ซ่อนตาม (SHOPEE_LIVE ใน src/data/shopee.ts)
+ * รวมถึงลิงก์ "เลี้ยงกาแฟ" ใน footer (layout.tsx) และเมนู "♥ สนับสนุน" (Navbar)
+ * 5 ธ.ค. 2026 เจ้าของสั่งซ่อนจนกว่า AdSense ผ่านรีวิว → ผ่านแล้วเปลี่ยนเป็น true · หน้า /support ยังเปิดได้และมี QR ตามเดิม
+ */
+export const SIDE_PANELS_ENABLED = false
+/**
+ * ข่าวโปรแกรมช่วยเล่น (tag โปรแกรมช่วยเล่น) — false = noindex + ไม่ลง sitemap/llms.txt + ไม่ขึ้นแถบ "ข่าวล่าสุด" หน้าแรก
+ * ข่าวยังอยู่ในหน้า /news/ และเปิดอ่านได้ · ปุ่มโปรแกรมช่วยเล่นในหน้าเกมไม่เกี่ยว
+ * 5 ธ.ค. 2026 ปิดไว้ระหว่างขอรีวิว AdSense รอบ 5 (ข่าวกลุ่มนี้สั้นและซ้ำกันสูง) → ผ่านแล้วเปลี่ยนเป็น true
+ */
+export const TRAINER_NEWS_INDEXED = false
 /** Google Tag Manager container — สคริปต์ใน layout.tsx อ่านค่านี้ ว่างไว้ = ไม่โหลด GTM */
 export const GTM_ID = 'GTM-TF6NW7LG'
 export const DEFAULT_OG_SIZE = { width: 1200, height: 630 }

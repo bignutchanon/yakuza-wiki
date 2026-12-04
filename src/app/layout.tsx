@@ -7,7 +7,7 @@ import CookieConsent from '@/components/CookieConsent'
 import HashRedirect from '@/components/HashRedirect'
 import JsonLd from '@/components/JsonLd'
 import { siteJsonLd } from '@/lib/seo'
-import { pageMeta, SITE_URL, DEFAULT_DESCRIPTION, AUTHOR_NAME, CONTACT_EMAIL, GTM_ID } from '@/lib/site'
+import { pageMeta, SITE_URL, DEFAULT_DESCRIPTION, AUTHOR_NAME, CONTACT_EMAIL, GTM_ID, SIDE_PANELS_ENABLED } from '@/lib/site'
 import '@/styles.css'
 
 // metadata ของหน้าแรก (title ว่าง → ใช้ชื่อเว็บอย่างเดียว) — หน้าอื่นจะ override ผ่าน export const metadata ของตัวเอง
@@ -73,10 +73,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div className="main">
             {children}
             <footer className="site-footer">
-              <p className="footer-support">
-                เว็บนี้ทำด้วยใจโดยแฟนเกม — ถ้ามีประโยชน์{' '}
-                <Link href="/support">เลี้ยงกาแฟผู้จัดทำได้ที่นี่ ♥</Link>
-              </p>
+              {SIDE_PANELS_ENABLED && (
+                <p className="footer-support">
+                  เว็บนี้ทำด้วยใจโดยแฟนเกม — ถ้ามีประโยชน์{' '}
+                  <Link href="/support">เลี้ยงกาแฟผู้จัดทำได้ที่นี่ ♥</Link>
+                </p>
+              )}
               เว็บ wiki โดยแฟนเกม ทำขึ้นเพื่อแชร์ในกลุ่มผู้เล่นเท่านั้น ไม่มีส่วนเกี่ยวข้องกับ SEGA / Ryu Ga Gotoku Studio
               <br />
               ภาพประกอบทั้งหมด © SEGA — ใช้เพื่อการอ้างอิงพร้อมระบุที่มาใต้ภาพ

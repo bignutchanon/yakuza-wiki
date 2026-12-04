@@ -37,6 +37,8 @@ export interface HomeGridGame {
   year: number
   releaseYear: number
   image: string
+  /** คำโปรยภาคจาก games.ts — ข้อความเต็มอยู่ใน HTML ส่วนการ์ดตัดโชว์ 3 บรรทัดด้วย CSS */
+  blurb: string
   modReleased: boolean
   // ข้อความป้ายมุมแบนเนอร์ ("อัปเดต v1.0.4") — null เมื่อไม่มีแพตช์ใหม่ (คำนวณจาก modUpdateBadge ฝั่ง server)
   updateBadge: string | null
@@ -85,6 +87,7 @@ export default function HomeGrid({ games }: HomeGridProps) {
               <div className="meta">
                 เหตุการณ์ปี {g.year} · วางจำหน่าย {g.releaseYear}
               </div>
+              <p className="card-blurb">{g.blurb}</p>
               {g.modReleased && <span className="badge">มีม็อดแปลไทย</span>}
             </div>
           </MotionLink>

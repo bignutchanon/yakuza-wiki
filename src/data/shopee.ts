@@ -5,7 +5,9 @@
 //   ภาคที่ไม่มีร้านผ่านเกณฑ์ (Gaiden · Judgment · Remastered Collection 3-5) ไม่ใส่
 // url = ลิงก์ย่อจาก affiliate.shopee.co.th → ลิงก์ที่กำหนดเอง (Sub_id 1 = yakuzathai) — ลิงก์ shopee.co.th ธรรมดาไม่ได้ค่าคอม
 // image = รหัสรูปบน CDN ของ Shopee (ไฟล์ _tn 320×320) · ห้ามเขียนโปรโมชัน/โค้ดส่วนลดที่ไม่ได้ตรวจ
-// รายการว่าง = ไม่มีกล่อง Shopee และ /privacy + /about ไม่ขึ้นข้อความแจ้งเรื่อง affiliate
+// รายการว่าง หรือ SIDE_PANELS_ENABLED = false (src/lib/site.ts) = ไม่มีกล่อง Shopee และ /privacy + /about ไม่ขึ้นข้อความแจ้งเรื่อง affiliate
+
+import { SIDE_PANELS_ENABLED } from '@/lib/site'
 
 export interface ShopeeProduct {
   name: string
@@ -202,9 +204,14 @@ export const SHOPEE_PRODUCTS: ShopeeProduct[] = [
 
 // หน้าเกม: แผ่นของภาคนั้นขึ้นก่อน ตามด้วยอุปกรณ์/ขนม (แผ่นภาคอื่นไม่โชว์) · หน้าแรก: ทุกชิ้นตามลำดับในไฟล์
 export const shopeeProductsFor = (gameId?: string): ShopeeProduct[] =>
-  gameId
+  !SIDE_PANELS_ENABLED
+    ? []
+    : gameId
     ? [
         ...SHOPEE_PRODUCTS.filter((p) => p.games?.includes(gameId)),
         ...SHOPEE_PRODUCTS.filter((p) => p.group !== 'game'),
       ]
     : SHOPEE_PRODUCTS
+
+/** มีกล่อง Shopee ให้เห็นจริง — /privacy กับ /about ใช้ตัดสินว่าต้องแจ้งเรื่องลิงก์ affiliate ไหม */
+export const SHOPEE_LIVE = SIDE_PANELS_ENABLED && SHOPEE_PRODUCTS.length > 0

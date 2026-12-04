@@ -1,3 +1,27 @@
+# HANDOFF — AdSense รอบ 5 (5 ธ.ค. 2026)
+
+รีวิวรอบ 4 ไม่ผ่าน (5 ธ.ค. "เนื้อหาที่มีคุณค่าต่ำ") · ขอใหม่ได้ตั้งแต่ **10 ธ.ค. 2026** · เจ้าของสั่งทำตามแผนทุกข้อ + deploy เฉพาะไฟล์ของเรา (5 ธ.ค.)
+
+## ทำแล้ว (deploy 5 ธ.ค.)
+- ซ่อนตาม `SIDE_PANELS_ENABLED=false`: แผง Shopee · แผง QR · หัวข้อ Shopee ใน /privacy /about · ประโยค "เลี้ยงกาแฟ" ใน footer · เมนู "♥ สนับสนุน" (หน้า /support ยังอยู่)
+- `TRAINER_NEWS_INDEXED=false`: ข่าวโปรแกรมช่วยเล่น 13 ข่าว noindex + ออกจาก sitemap/llms.txt + ไม่ขึ้นแถบข่าวล่าสุดหน้าแรก (sitemap 276 → 269)
+- แก้บั๊ก `newerModFor()` regex ไม่จับ slug `plus50d`/`plus55b` (เทียบเลขแล้วตัวอักษร)
+- หน้าแรก: ส่วน "เพิ่งเริ่มตามซีรีส์ เริ่มตรงไหนดี" + คำโปรยในการ์ด 15 ภาค + "ไกด์และบทความแนะนำ" 10 ลิงก์ → ข้อความในหน้า 3,409 → 7,307 ตัว
+- เขียนเพิ่ม 2 ข่าวที่บาง: `2026-02-12-kiwami3-launch` (จาก y3/overview + lore/timeline) · `2026-08-13-stranger-than-heaven` (จาก Wikipedia ที่ดึงจริง 5 ธ.ค.) · แก้ `y3/overview.md` ที่ค้าง "ม็อด v1.1 สองไฟล์"
+- ข่าว Y4 v3.0.1 ใช้ "ซาเอะจิมะ" ในเนื้อข่าว คงบรรทัดที่แจ้งว่าม็อดเปลี่ยนเป็น "ซาเอจิมะ" · `audit_content.py` ไม่นับบรรทัดที่มีทั้งสองตัวสะกด (ไฟล์ใน .claude/ ไม่ได้อยู่ใน git)
+- ด่านตรวจผ่าน: audit_content 0 · audit_build 0 · 360 หน้า ไม่มี opacity:0 · chunk three.js ไม่ถูกอ้างใน HTML · check-installer-recipes 10/10
+- ไม่ได้ commit (ไฟล์คนอื่น รอเจ้าของตัดสิน): faq.md ของ ishin/judgment/kiwami2/lostjudgment/y5/y6 + ishin/overview.md
+
+## เหลือ (เจ้าของทำเอง)
+1. Search Console ขอ index: `/` · `/news/2026-02-12-kiwami3-launch/` · `/news/2026-08-13-stranger-than-heaven/` (+ ส่ง sitemap ใหม่)
+2. 10 ธ.ค. 2026 กดขอรีวิว AdSense **ครั้งเดียว** · ระหว่างรอผลห้ามแก้โครงสร้างเว็บ
+3. ผ่านแล้ว: เปลี่ยน `SIDE_PANELS_ENABLED` / `TRAINER_NEWS_INDEXED` เป็น `true`
+4. ถ้าตกอีกด้วยเหตุผลเดิม: ไม่ไล่แก้เนื้อหาต่อ ทบทวนช่องทางหารายได้อื่น (memory adsense-low-value-content-fix)
+
+ตัวเลขสำรวจก่อนแก้: บท median 5,339 ตัว · หน้าเกม 6,102–9,835 · ข่าวโปรแกรมช่วยเล่นซ้ำกัน shingle 0.43 (สูงสุด 0.65) · ข่าวม็อดแปล 0.25 · FAQ 15 ภาค 0.19
+
+---
+
 # HANDOFF — สินค้า Shopee Affiliate (22 ต.ค. 2026)
 
 สถานะ: **deploy ขึ้น main แล้ว 22 ต.ค. 2026** (push main = deploy) · ภาพรวมกติกาอยู่ใน CLAUDE.md หัวข้อ AdSense → "Shopee Affiliate"

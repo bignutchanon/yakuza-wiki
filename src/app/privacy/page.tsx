@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { CONTACT_EMAIL, pageMeta } from '@/lib/site'
-import { SHOPEE_PRODUCTS } from '@/data/shopee'
+import { SHOPEE_LIVE } from '@/data/shopee'
 import Markdown from '@/components/Markdown'
 import CookieResetButton from '@/components/CookieResetButton'
 import { breadcrumbJsonLd } from '@/lib/seo'
@@ -9,7 +9,7 @@ import JsonLd from '@/components/JsonLd'
 // นโยบายความเป็นส่วนตัว + คุกกี้ — จำเป็นตามนโยบายโปรแกรม Google AdSense
 // ปุ่มท้ายหน้าใช้ล้างตัวเลือกคุกกี้ (localStorage) เพื่อให้แบนเนอร์ถามใหม่ — แยกเป็น <CookieResetButton> (client)
 
-// โชว์เฉพาะตอนมีสินค้าใน SHOPEE_PRODUCTS (src/data/shopee.ts)
+// โชว์เฉพาะตอนกล่อง Shopee ขึ้นจริง (SHOPEE_LIVE ใน src/data/shopee.ts — มีสินค้า + SIDE_PANELS_ENABLED)
 const SHOPEE_SECTION = `
 ## ลิงก์ Shopee (affiliate)
 
@@ -91,12 +91,12 @@ Google และพาร์ตเนอร์ใช้คุกกี้โฆ�
 - **ไม่ใช้คุกกี้** — ปุ่มนี้จำว่าคุณเคยกดแล้วด้วย localStorage ของเบราว์เซอร์คุณเอง
   ล้างข้อมูลเบราว์เซอร์เมื่อไหร่ก็หายไป
 
-${SHOPEE_PRODUCTS.length ? SHOPEE_SECTION : ''}
+${SHOPEE_LIVE ? SHOPEE_SECTION : ''}
 ## ติดต่อ
 
 คำถามเกี่ยวกับนโยบายนี้ ติดต่อผู้จัดทำได้ที่ ${CONTACT_EMAIL}
 
-_อัปเดตล่าสุด: ${SHOPEE_PRODUCTS.length ? '22 ต.ค. 2026' : '8 ก.ย. 2026'}_
+_อัปเดตล่าสุด: ${SHOPEE_LIVE ? '22 ต.ค. 2026' : '8 ก.ย. 2026'}_
 `
 
 export const metadata: Metadata = pageMeta({

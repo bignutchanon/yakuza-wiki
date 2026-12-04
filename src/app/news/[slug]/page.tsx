@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation'
 import { newsPosts, newsBySlug, thaiDate } from '@/lib/content'
 import { pageMeta } from '@/lib/site'
 import { articleJsonLd, breadcrumbJsonLd } from '@/lib/seo'
-import { newerModFor } from '@/lib/news'
+import { newerModFor, newsNoindex } from '@/lib/news'
 import Markdown from '@/components/Markdown'
 import Byline from '@/components/Byline'
 import JsonLd from '@/components/JsonLd'
@@ -33,8 +33,8 @@ export async function generateMetadata({
     // frontmatter เก็บแค่วันที่ — เติมเวลา 00:00 เขตไทยให้เป็น ISO 8601 เต็มรูปแบบตามที่ Open Graph กำหนด
     publishedTime: `${post.date}T00:00:00+07:00`,
   })
-  // ข่าวม็อดรุ่นเก่าที่มีรุ่นใหม่แทนแล้ว → noindex (ดู lib/news.ts) — follow ไว้ให้บอตตามลิงก์ไปหน้าเกมต่อ
-  return newerModFor(slug, post.date) ? { ...meta, robots: { index: false, follow: true } } : meta
+  // ข่าวม็อดรุ่นเก่าที่มีรุ่นใหม่แทนแล้ว + ข่าวโปรแกรมช่วยเล่นขณะปิด index → noindex (ดู lib/news.ts) — follow ไว้ให้บอตตามลิงก์ไปหน้าเกมต่อ
+  return newsNoindex(post) ? { ...meta, robots: { index: false, follow: true } } : meta
 }
 
 export default async function NewsPostPage({ params }: { params: Promise<{ slug: string }> }) {

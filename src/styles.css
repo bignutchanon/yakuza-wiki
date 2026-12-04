@@ -1599,6 +1599,36 @@ img { max-width: 100%; height: auto; display: block; }
 .home-intro p:last-child { margin-bottom: 0; }
 .home-intro-by { color: var(--muted) !important; font-size: 0.86rem !important; }
 
+/* คำโปรยในการ์ดภาคหน้าแรก — ข้อความเต็มอยู่ใน HTML (อ่านได้ไม่ต้องรัน JS) การ์ดตัดโชว์ 3 บรรทัด */
+.card-blurb {
+  margin: 0.45rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ไกด์และบทความแนะนำ (หน้าแรก) */
+.home-guides ul {
+  list-style: none;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 0.6rem 1.5rem;
+}
+.home-guides li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem 0.9rem;
+  border-left: 2px solid var(--line);
+}
+.home-guides li span { color: var(--muted); font-size: 0.8rem; }
+
 /* หน้าบท — เควสเสริมที่เปิดในบทนี้ (ดึงจากตารางในไกด์ substories ของภาคเดียวกัน) */
 .ch-side, .ch-more {
   border: 1px solid var(--line);

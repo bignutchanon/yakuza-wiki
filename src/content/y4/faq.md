@@ -34,6 +34,8 @@ title: คำถามที่พบบ่อย — Yakuza 4 ภาษาไ�
 
 ตั้งแต่ปลายเดือนพฤศจิกายน 2026 Windows Defender เตือนไฟล์นี้ว่า "Trojan:Win32/Wacatac.B!ml" ตัว `!ml` แปลว่าระบบเดาเอาจากหน้าตาไฟล์ ไม่ได้เจอไวรัสจริง ถ้าแตกซิปแล้ว `dinput8.dll` หายไป หรือเข้าเกมแล้วสระกับวรรณยุกต์ลอยไม่ซ้อน ให้เปิด Windows Security → Virus & threat protection → Protection history → เลือกรายการ `dinput8.dll` → Actions → Allow (หรือ Restore) แล้ววาง `dinput8.dll` จากซิปลงโฟลเดอร์เกมอีกครั้ง
 
+บางเครื่อง Windows Defender กักไฟล์ซิปทั้งก้อนตั้งแต่ดาวน์โหลดเสร็จ (ชื่อ "Trojan:Win32/Ravartar!rfn" — เป็นการเตือนผิดเหมือนกัน) อาการคือซิปหายไปจากโฟลเดอร์ Downloads หรือเบราว์เซอร์ขึ้นว่าไฟล์มีไวรัส ให้ Allow (หรือ Restore) รายการซิปใน Protection history แบบเดียวกัน ถ้าไฟล์ยังไม่กลับมาให้ดาวน์โหลดใหม่อีกครั้ง
+
 ## ถอนม็อดหรือกลับไปเล่นภาษาอังกฤษยังไง
 
 ลบไฟล์ `dinput8.dll` ออกจากโฟลเดอร์เกมเพื่อหยุดตัวทำสระซ้อน แล้วใน Steam คลิกขวาที่เกม → Properties → Installed Files → Verify integrity of game files ให้โหลดไฟล์ต้นฉบับคืนทั้งหมด

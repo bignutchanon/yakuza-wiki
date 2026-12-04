@@ -15,10 +15,11 @@ import {
 import type { Game } from '@/data/games'
 import { contentFor } from '@/lib/content'
 import { MAHJONG_GAME_IDS } from '@/data/minigames'
+import { INSTALL_RECIPES, INSTALLER_DOWNLOAD_URL } from '@/data/installer'
 import type { Chapter } from '@/lib/content'
 import { substoryDataFor } from '@/lib/substories'
 import { thaiDate } from '@/lib/format'
-import { pageMeta } from '@/lib/site'
+import { pageMeta, SIDE_PANELS_ENABLED } from '@/lib/site'
 import { breadcrumbJsonLd, videoGameJsonLd, modJsonLd, faqJsonLd } from '@/lib/seo'
 import Credit from '@/components/Credit'
 import JsonLd from '@/components/JsonLd'
@@ -153,6 +154,16 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
           <a className="mod-btn" href={game.mod.url} target="_blank" rel="noreferrer">
             ดาวน์โหลดม็อดแปลไทย ↓
           </a>
+          {INSTALLER_DOWNLOAD_URL && INSTALL_RECIPES[game.id] && (
+            <p className="mod-beta">
+              <a className="mod-btn mod-btn-beta" href={INSTALLER_DOWNLOAD_URL} rel="noreferrer">
+                ตัวติดตั้งอัตโนมัติ (.exe) ↓
+              </a>
+              <span className="mod-beta-note">
+                เปิดแล้วเลือกภาค โปรแกรมโหลดม็อดรุ่นล่าสุดและลงให้เอง พร้อมสำรองไฟล์เดิม — ใช้กับเกมแท้ที่ลงผ่าน Steam, Epic Games หรือแอป Xbox
+              </span>
+            </p>
+          )}
           {game.mod.beta && (
             <p className="mod-beta">
               <a className="mod-btn mod-btn-beta" href={game.mod.beta.url} target="_blank" rel="noreferrer">
@@ -325,7 +336,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
       )}
 
       <ShopeeBox gameId={game.id} />
-      <SupportDock />
+      {SIDE_PANELS_ENABLED && <SupportDock />}
     </div>
   )
 }
