@@ -140,6 +140,16 @@ img { max-width: 100%; height: auto; display: block; }
   color: var(--gold-soft);
   border-bottom-color: var(--red);
 }
+.nav-dl {
+  margin-left: 0.3rem;
+  color: var(--gold-soft);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
+}
+.nav-dl:hover {
+  background: rgba(212, 162, 78, 0.12);
+}
 
 /* dropdown รายชื่อภาค */
 .nav-dropdown { position: relative; }
@@ -1350,9 +1360,9 @@ img { max-width: 100%; height: auto; display: block; }
 .footer-support a:hover { color: var(--gold); text-decoration: none; }
 
 /* ─── Mobile ─── */
-/* เมนูเต็มแถววัดจริงได้ 967px (19 ต.ค. 2026 หลังรวมสอนมาจอง + Pocket Circuit เป็น dropdown "มินิเกม") + scrollbar 15px —
-   แคบกว่า 1000px ยุบเป็นปุ่ม ☰ ไม่งั้นลิงก์เบียดจนตัดบรรทัด · เพิ่มลิงก์ในเมนูต้องวัดใหม่ */
-@media (max-width: 1000px) {
+/* เมนูเต็มแถววัดจริง (5 ธ.ค. 2026 หลังเพิ่มปุ่ม "⬇ ตัวติดตั้งม็อด"): 994px · ถ้าเปิด SIDE_PANELS_ENABLED กลับ (ลิงก์ "♥ สนับสนุน" +88px) = 1084px
+   + scrollbar 15px → แคบกว่า 1100px ยุบเป็นปุ่ม ☰ ไม่งั้นลิงก์เบียดจนตัดบรรทัด · เพิ่มลิงก์ในเมนูต้องวัดใหม่ */
+@media (max-width: 1100px) {
   .navbar-inner {
     flex-wrap: wrap;
     gap: 0.6rem;
@@ -1388,6 +1398,7 @@ img { max-width: 100%; height: auto; display: block; }
     width: 100%;
   }
   .nav-link.active { border-left-color: var(--red); }
+  .nav-dl { margin: 0.4rem 0 0; border: 1px solid var(--gold); text-align: center; }
   /* รายชื่อภาคบนมือถือ: กางในแผงเมนูแทน dropdown ลอย */
   .nav-dropdown { position: static; }
   .nav-menu {

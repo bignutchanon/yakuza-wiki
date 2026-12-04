@@ -7,6 +7,7 @@ import { GAMES, gameById } from '@/data/games'
 import { POCKET_CIRCUIT_GUIDE_IDS } from '@/data/minigames'
 import { LogoMark } from '@/components/Logo'
 import { SIDE_PANELS_ENABLED } from '@/lib/site'
+import { INSTALLER_DOWNLOAD_URL } from '@/data/installer'
 
 // ชื่อย่อสำหรับเมนู — ตัด prefix/suffix ยาว ๆ ออก
 const shortTitle = (t: string): string =>
@@ -122,6 +123,17 @@ export default function Navbar() {
           <Link href="/report" className={navLinkClass('/report')}>
             รายงานปัญหา
           </Link>
+          {/* ลิงก์ไฟล์ตรง (GitHub Releases) — ว่าง = ซ่อน · ดูหัวข้อ "ตัวติดตั้งอัตโนมัติ" ใน CLAUDE.md */}
+          {INSTALLER_DOWNLOAD_URL && (
+            <a
+              href={INSTALLER_DOWNLOAD_URL}
+              className="nav-link nav-dl"
+              rel="noreferrer"
+              title="ตัวติดตั้งม็อดแปลไทยอัตโนมัติ สำหรับ Windows (ไฟล์ zip) — แตกไฟล์แล้วเปิด YakuzaThaiInstaller.exe"
+            >
+              ⬇ ตัวติดตั้งม็อด
+            </a>
+          )}
           {SIDE_PANELS_ENABLED && (
             <Link href="/support" className={navLinkClass('/support')}>
               ♥ สนับสนุน
