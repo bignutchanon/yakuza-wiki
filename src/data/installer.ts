@@ -8,7 +8,7 @@
 // (อ่านสารบัญไฟล์ในซิปจริงบน GitHub แล้วเช็คว่าทุกกฎ copy เจอไฟล์ และไฟล์ใน added อยู่ในซิป)
 
 // ลิงก์ไฟล์ตรงของตัวติดตั้งรุ่นล่าสุด (asset ชื่อคงที่ใน repo ที่มีแค่ README) — ว่าง = ซ่อนปุ่มบนเว็บ (manifest ยัง build ตามปกติ)
-export const INSTALLER_DOWNLOAD_URL = ''
+export const INSTALLER_DOWNLOAD_URL = 'https://github.com/bignutchanon/yakuza-thai-installer/releases/latest/download/YakuzaThaiInstaller.zip'
 // เวอร์ชันล่าสุดของตัวติดตั้ง — exe ที่เก่ากว่านี้ขึ้นแถบ "มีตัวติดตั้งเวอร์ชันใหม่" (ยังใช้ต่อได้) · ออก exe ใหม่ต้องแก้ค่านี้ด้วย
 export const INSTALLER_LATEST_VERSION = '1.0.0'
 // exe ที่เก่ากว่านี้ใช้ไม่ได้เลย ต้องโหลดตัวใหม่ — ขยับเฉพาะตอน manifest เปลี่ยนแบบที่ exe รุ่นเก่าอ่านผิด

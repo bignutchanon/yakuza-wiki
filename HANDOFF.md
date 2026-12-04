@@ -10,7 +10,8 @@
 - เขียนเพิ่ม 2 ข่าวที่บาง: `2026-02-12-kiwami3-launch` (จาก y3/overview + lore/timeline) · `2026-08-13-stranger-than-heaven` (จาก Wikipedia ที่ดึงจริง 5 ธ.ค.) · แก้ `y3/overview.md` ที่ค้าง "ม็อด v1.1 สองไฟล์"
 - ข่าว Y4 v3.0.1 ใช้ "ซาเอะจิมะ" ในเนื้อข่าว คงบรรทัดที่แจ้งว่าม็อดเปลี่ยนเป็น "ซาเอจิมะ" · `audit_content.py` ไม่นับบรรทัดที่มีทั้งสองตัวสะกด (ไฟล์ใน .claude/ ไม่ได้อยู่ใน git)
 - ด่านตรวจผ่าน: audit_content 0 · audit_build 0 · 360 หน้า ไม่มี opacity:0 · chunk three.js ไม่ถูกอ้างใน HTML · check-installer-recipes 10/10
-- ไม่ได้ commit (ไฟล์คนอื่น รอเจ้าของตัดสิน): faq.md ของ ishin/judgment/kiwami2/lostjudgment/y5/y6 + ishin/overview.md
+- รอบสอง (5 ธ.ค. เจ้าของสั่ง): commit faq.md ของ ishin/judgment/kiwami2/lostjudgment/y5/y6 + ishin/overview.md (หัวข้อ "ตัวติดตั้งใช้ไม่ได้ ติดตั้งเองด้วยมือ" — path/ชื่อไฟล์ตรวจกับ install.bat/ps1 ของแพ็กที่ลิงก์แล้ว ยกเว้น path Game Pass ของ Ishin `C:\XboxGames\Like a Dragon- Ishin!\Content` ยังไม่ยืนยัน เจ้าของสั่งคงไว้)
+- ตัวติดตั้ง exe ปล่อยแล้ว: repo `bignutchanon/yakuza-thai-installer` (README อย่างเดียว) release v1.0.0 · ปุ่ม "ตัวติดตั้งอัตโนมัติ (Windows)" โผล่ในหน้าเกม 10 ภาคที่มีสูตร · ปิด = `INSTALLER_DOWNLOAD_URL = ''` ใน src/data/installer.ts
 
 ## เหลือ (เจ้าของทำเอง)
 1. Search Console ขอ index: `/` · `/news/2026-02-12-kiwami3-launch/` · `/news/2026-08-13-stranger-than-heaven/` (+ ส่ง sitemap ใหม่)

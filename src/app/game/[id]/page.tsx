@@ -157,10 +157,10 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
           {INSTALLER_DOWNLOAD_URL && INSTALL_RECIPES[game.id] && (
             <p className="mod-beta">
               <a className="mod-btn mod-btn-beta" href={INSTALLER_DOWNLOAD_URL} rel="noreferrer">
-                ตัวติดตั้งอัตโนมัติ (.exe) ↓
+                ตัวติดตั้งอัตโนมัติ (Windows) ↓
               </a>
               <span className="mod-beta-note">
-                เปิดแล้วเลือกภาค โปรแกรมโหลดม็อดรุ่นล่าสุดและลงให้เอง พร้อมสำรองไฟล์เดิม — ใช้กับเกมแท้ที่ลงผ่าน Steam, Epic Games หรือแอป Xbox
+                แตกซิปแล้วเปิด YakuzaThaiInstaller.exe เลือกภาค โปรแกรมโหลดม็อดรุ่นล่าสุดและลงให้เอง พร้อมสำรองไฟล์เดิม — ใช้กับเกมแท้ที่ลงผ่าน Steam, Epic Games หรือแอป Xbox
               </span>
             </p>
           )}

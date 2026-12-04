@@ -15,6 +15,21 @@ title: คำถามที่พบบ่อย — Judgment ภาษาไ�
 2. ดับเบิลคลิก `install.bat` ตัวติดตั้งจะหาโฟลเดอร์เกมจาก Steam เองและลงไฟล์ให้อัตโนมัติ โดยสำรองฟอนต์เดิมของเกมเป็นไฟล์ `.orig` ไว้ก่อนเสมอ
 3. เข้าเกม ตั้งภาษาข้อความเป็น **English** ม็อดเขียนภาษาไทยทับช่องภาษาอังกฤษ
 
+## ตัวติดตั้งใช้ไม่ได้ ติดตั้งเองด้วยมือยังไง
+
+ถ้าตัวติดตั้งแค่หาโฟลเดอร์เกมไม่เจอ ไม่ต้องลงเอง ตัวติดตั้งจะให้วางพาธของโฟลเดอร์ที่มีไฟล์ `Judgment.exe` ซึ่งปกติคือ `...\steamapps\common\Judgment\runtime\media` เปิดได้จาก Steam → คลิกขวาที่เกม → Manage → Browse local files แล้วเข้าไปที่ `runtime\media` ก๊อปพาธจากแถบที่อยู่ไปวาง
+
+ถ้าแอนตี้ไวรัสลบหรือบล็อก `install.bat` ให้ลงเองตามนี้ ได้ผลเท่ากับตัวติดตั้ง
+
+1. ปิดเกม แล้วเปิดโฟลเดอร์ `...\steamapps\common\Judgment\runtime\media` (โฟลเดอร์ที่มี `Judgment.exe`)
+2. **ฟอนต์**: เข้าไปที่ `data\font.judge\en\` ก๊อป `meta_ot_cond_book.dds` กับ `meta_ot_cond_book_italic.dds` ไปเก็บสำรองไว้ที่อื่นก่อน (เช่น Desktop) แล้วเอา 2 ไฟล์ในโฟลเดอร์ `files\font` ของชุดม็อดมาวางทับ ตอบ Replace
+3. **ข้อความ**: ก๊อปโฟลเดอร์ `files\JudgmentThai` ไปไว้ใน `mods` ให้ได้ `mods\JudgmentThai` (ถ้ายังไม่มีโฟลเดอร์ `mods` ให้สร้างขึ้นใหม่ ถ้ามี `JudgmentThai` เวอร์ชันเก่าอยู่ ให้ลบทิ้งก่อน)
+4. **ตัวโหลดม็อด**: ก๊อป 3 ไฟล์ในโฟลเดอร์ `files\loader` คือ `ShinRyuModManager.exe` `YakuzaParless.asi` และ `version.dll` ไปวางข้าง `Judgment.exe` ถ้ามีไฟล์พวกนี้อยู่แล้วจากม็อดตัวอื่น ไม่ต้องทับ
+5. ดับเบิลคลิก `ShinRyuModManager.exe` ติ๊กเปิดใช้ `JudgmentThai` แล้วกด Save จะได้ไฟล์ `YakuzaParless.mlo` ข้าง `Judgment.exe`
+6. เข้าเกม ตั้งภาษาข้อความเป็น **English**
+
+เมื่อ Steam อัปเดตเกมหรือกด Verify integrity of game files ให้ทำข้อ 2 กับข้อ 5 ซ้ำ ถ้าจะถอน ให้ลบโฟลเดอร์ `mods\JudgmentThai` เปิด `ShinRyuModManager.exe` กด Save แล้วเอาฟอนต์ 2 ไฟล์ที่สำรองไว้วางคืน หรือใช้ Verify integrity of game files แทน
+
 ## ติดตั้งแล้วเกมยังเป็นภาษาอังกฤษ ต้องแก้ตรงไหน
 
 เช็คว่าตั้งภาษาข้อความในเกมเป็น English แล้ว ถ้าเพิ่งกด Verify integrity of game files ใน Steam หรือเกมเพิ่งอัปเดต ให้รัน `install.bat` ซ้ำ เพราะไฟล์ฟอนต์ที่ม็อดเขียนทับจะถูกคืนเป็นต้นฉบับ
