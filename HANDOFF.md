@@ -14,7 +14,7 @@
 - ตัวติดตั้ง exe ปล่อยแล้ว: repo `bignutchanon/yakuza-thai-installer` (README อย่างเดียว) release v1.0.0 · ปุ่ม "ตัวติดตั้งอัตโนมัติ (Windows)" โผล่ในหน้าเกม 10 ภาคที่มีสูตร · ปิด = `INSTALLER_DOWNLOAD_URL = ''` ใน src/data/installer.ts
 
 ## เหลือ (เจ้าของทำเอง)
-1. Search Console ขอ index: `/` · `/news/2026-02-12-kiwami3-launch/` · `/news/2026-08-13-stranger-than-heaven/` (+ ส่ง sitemap ใหม่)
+1. ~~Search Console~~ ทำแล้ว 5 ธ.ค.: ส่ง sitemap ใหม่ + ขอ index 9 หน้า (`/` · ข่าว kiwami3-launch · ข่าว stranger-than-heaven · `/game/` ishin judgment kiwami2 lostjudgment y5 y6) — 10 ธ.ค. เช็คก่อนกดรีวิวว่า Google อ่าน sitemap ใหม่แล้ว (เดิมอ่านล่าสุด 3 ธ.ค. 276 หน้า)
 2. 10 ธ.ค. 2026 กดขอรีวิว AdSense **ครั้งเดียว** · ระหว่างรอผลห้ามแก้โครงสร้างเว็บ
 3. ผ่านแล้ว: เปลี่ยน `SIDE_PANELS_ENABLED` / `TRAINER_NEWS_INDEXED` เป็น `true`
 4. ถ้าตกอีกด้วยเหตุผลเดิม: ไม่ไล่แก้เนื้อหาต่อ ทบทวนช่องทางหารายได้อื่น (memory adsense-low-value-content-fix)
