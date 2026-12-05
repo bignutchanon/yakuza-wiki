@@ -332,10 +332,10 @@ export const GAMES: Game[] = [
       'ฮารุกะหายตัวไปและตื่นขึ้นมาพร้อมลูกน้อยปริศนา คิริวออกตามหาความจริงถึงเมืองท่าเล็ก ๆ ในฮิโรชิม่า — บทสรุปมหากาพย์ของคาซึมะ คิริวบนเอนจินใหม่ Dragon Engine',
     mod: {
       status: 'released',
-      url: 'https://github.com/bignutchanon/yakuza6-thai-mod/releases/download/v1.4/Yakuza6-Thai-v1.4.zip',
-      note: 'v1.4 (6 ก.ย. 2026) — ช่องไฟตัวอักษรไทยเป็นแบบสัดส่วน ไม่ห่างเป็นช่องเท่าคันจิแล้ว · ต้องตั้งภาษาเกมใน Steam เป็น Japanese',
-      version: 'v1.4',
-      updated: '2026-09-06',
+      url: 'https://github.com/bignutchanon/yakuza6-thai-mod/releases/download/v1.5/Yakuza6-Thai-v1.5.zip',
+      note: 'v1.5 (12 พ.ย. 2026) — ไม่ต้องตั้งภาษาเกมใน Steam เป็นญี่ปุ่นแล้ว · รูปเมนูและป้ายมินิเกม โลโก้หน้าแรก และป้ายในคัตซีนเป็นไทย · ตรวจคำแปลเนื้อเรื่องหลักรอบสอง',
+      version: 'v1.5',
+      updated: '2026-11-12',
     },
   },
   {
@@ -400,7 +400,7 @@ export const GAMES: Game[] = [
       'คิริวแกล้งตายและกลายเป็นสายลับนาม "โจริว" — เรื่องราวที่เกิดขึ้นคู่ขนานกับภาค 7 และปูทางสู่ Infinite Wealth',
     mod: {
       status: 'released',
-      url: 'https://drive.google.com/file/d/1EmY3mbsLmSlPPdZw1a3tF3bBvcCGeSYt/view?usp=sharing',
+      url: 'https://github.com/bignutchanon/like-a-dragon-gaiden-thai-mod/releases/download/v1.0.3/LikeADragonGaiden-Thai-v1.0.3.zip',
       nexus: 'https://www.nexusmods.com/likeadragongaiden/mods/533',
       note: 'v1.0.3 (24 ส.ค. 2026) — แก้ซับไตเติลในคัตซีนที่กลายเป็นภาษาอังกฤษใน v1.0.2',
       version: 'v1.0.3',

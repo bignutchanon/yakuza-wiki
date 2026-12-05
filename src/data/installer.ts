@@ -2,7 +2,7 @@
 // ตัว exe ไม่รู้จักเกมไหนเลย ทุกอย่างมาจากไฟล์นี้ + mod.url/version ใน games.ts → ออกม็อดเวอร์ชันใหม่ไม่ต้องทำ exe ใหม่
 //
 // มีเฉพาะภาคที่ติดตั้งได้ด้วยการก๊อปไฟล์ทับ ภาคที่ต้องอัด par ด้วย ParTool หรือลง Shin Ryu Mod Manager
-// (kiwami2 · y6 · judgment · lostjudgment) ยังไม่มีสูตร ส่วน gaiden ยังอยู่บน Google Drive ที่โหลดอัตโนมัติไม่ได้
+// (kiwami2 · y6 · judgment · lostjudgment) ยังไม่มีสูตร
 //
 // แก้ไฟล์นี้หรือออกม็อดที่เปลี่ยนโครงซิป → รัน `python -X utf8 scripts/check-installer-recipes.py`
 // (อ่านสารบัญไฟล์ในซิปจริงบน GitHub แล้วเช็คว่าทุกกฎ copy เจอไฟล์ และไฟล์ใน added อยู่ในซิป)
@@ -90,6 +90,12 @@ export const INSTALL_RECIPES: Record<string, InstallRecipe> = {
     copy: [{ from: 'runtime', to: 'runtime' }],
     detect: ['runtime/media/data/db.spr.en.par'],
     tested: ['steam'],
+  },
+  gaiden: {
+    copy: [{ from: 'runtime', to: 'runtime' }],
+    detect: ['runtime/media/data/db.aston.en.par'],
+    tested: ['steam'],
+    after: SET_ENGLISH,
   },
   ishin: {
     copy: [{ from: 'files/IshinThai_P.pak', to: 'LikeaDragonIshin/Content/Paks/~mods/IshinThai_P.pak' }],
