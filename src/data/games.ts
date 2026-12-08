@@ -310,10 +310,10 @@ export const GAMES: Game[] = [
       'ภาคที่ใหญ่ที่สุดของยุค PS3 — คิริวขับแท็กซี่ในฟุกุโอกะ ฮารุกะไล่ตามฝันไอดอล และสงครามครั้งใหม่กำลังก่อตัวเหนือทั้งห้าเมือง',
     mod: {
       status: 'released',
-      url: 'https://github.com/bignutchanon/yakuza5-thai-mod/releases/download/v2.2/Yakuza5-Thai-v2.2.zip',
+      url: 'https://github.com/bignutchanon/yakuza5-thai-mod/releases/download/v2.3/Yakuza5-Thai-v2.3.zip',
       nexus: 'https://www.nexusmods.com/yakuza5remastered/mods/329',
-      note: 'v2.2 (9 ธ.ค. 2026) — แก้เกมค้างตอนกดฮีทแอ็กชัน ซึ่งเป็นบั๊กของตัวเกม PC ที่ไม่ลงม็อดก็เป็น: install.bat เติมไฟล์ท่าฮีทที่เกมไม่มีมาให้ 1 ไฟล์ (ตัวติดตั้งอัตโนมัติยังไม่เติมให้ รุ่นนี้ใช้ install.bat ในซิป) · คำแปลเท่า v2.1 · ไฟล์ราว 480 MB · ติดตั้งทับได้เลย เซฟเดิมใช้ต่อได้',
-      version: 'v2.2',
+      note: 'v2.3 (9 ธ.ค. 2026) — แก้ป้าย CHECK มุมขวาล่างที่ขึ้นเกิน 2 บรรทัดจนล้นกล่อง (24 ป้าย) · ยังมีทางแก้เกมค้างตอนกดฮีทแอ็กชันของ v2.2: install.bat เติมไฟล์ท่าฮีทที่เกมไม่มีมาให้ 1 ไฟล์ (ตัวติดตั้งอัตโนมัติยังไม่เติมให้ ใช้ install.bat ในซิป) · ไฟล์ราว 480 MB · ติดตั้งทับได้เลย เซฟเดิมใช้ต่อได้',
+      version: 'v2.3',
       updated: '2026-12-09',
     },
   },
