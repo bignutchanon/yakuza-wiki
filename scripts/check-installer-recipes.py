@@ -3,7 +3,9 @@
 Reads out/installer/manifest.json (run `npm run build` first), fetches only the
 zip's central directory with HTTP range requests (no full download), applies the
 same copy rules YakuzaThaiInstaller.exe applies, and fails if a rule matches no
-file or a file listed in `added` would not be produced.
+file or a file listed in `added` would not be produced. Also checks `par` steps
+(ParTool.exe and the add folder are in the zip; `/*` expands to subfolders) and
+`srmm` (ShinRyuModManager.exe lands in that folder).
 
 Usage:  python -X utf8 scripts/check-installer-recipes.py [path/to/manifest.json]
 """
@@ -74,6 +76,25 @@ def main():
                 if d.lower() in {x.lower() for x in dests}:
                     problems.append(f"two files write '{d}'")
                 dests.add(d)
+        for st in g.get('par', []):
+            if not match(names, st['tool']):
+                problems.append(f"par tool '{st['tool']}' is not in the zip")
+            if st['add'].endswith('/*'):
+                base = st['add'][:-2]
+                subs = sorted({rest.split('/', 1)[0] for _, rest in match(names, base) if '/' in rest})
+                if not subs and not st.get('optional'):
+                    problems.append(f"par add '{st['add']}' has no subfolders")
+                outs = [st['to'].replace('*', n) for n in subs]
+            else:
+                if not match(names, st['add']):
+                    problems.append(f"par add '{st['add']}' matches no file")
+                outs = [st['to']]
+            for d in outs:
+                if d.lower() in {x.lower() for x in dests}:
+                    problems.append(f"two steps write '{d}'")
+                dests.add(d)
+        if g.get('srmm') and f"{g['srmm']}/ShinRyuModManager.exe" not in dests:
+            problems.append(f"srmm: '{g['srmm']}/ShinRyuModManager.exe' is not in the zip output")
         for a in g['added']:
             if a not in dests:
                 problems.append(f"added '{a}' is not in the zip output")
