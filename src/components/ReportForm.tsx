@@ -35,8 +35,11 @@ function versionOptions(game: ReportFormGame | undefined, gameId: string): strin
   return opts
 }
 
+// เกมค้าง/เกมเด้งส่วนใหญ่เกิดเฉพาะจุด ไม่มีเซฟตรงจุดนั้นแทบตามแก้ไม่ได้ — ประเภทนี้จึงบังคับใส่ลิงก์ไฟล์เซฟ
+const CRASH_TYPE = 'เกมค้าง / เกมเด้ง'
+
 const ISSUE_TYPES = [
-  'เกมค้าง / เกมเด้ง',
+  CRASH_TYPE,
   'ตัวหนังสือเพี้ยน / อ่านไม่ออก',
   'คำแปลผิด / แปลไม่ครบ',
   'ติดตั้งไม่ได้',
@@ -78,7 +81,9 @@ export default function ReportForm({ games }: ReportFormProps) {
   const [error, setError] = useState('')
   const [file, setFile] = useState<File | null>(null)
   const [gameId, setGameId] = useState('')
+  const [issueType, setIssueType] = useState('')
   const versions = versionOptions(games.find((g) => g.id === gameId), gameId)
+  const needSave = issueType === CRASH_TYPE
 
   // ล็อกกันกดส่งซ้ำ — ต้องเป็น ref ไม่ใช่ state เพราะ state ที่เพิ่งตั้งยังอ่านไม่ได้ในจังหวะเดียวกัน
   // และปุ่มที่ disabled จากการ re-render มาช้ากว่าการกดรัว/ดับเบิลแท็ปเสมอ
@@ -159,6 +164,7 @@ export default function ReportForm({ games }: ReportFormProps) {
       form.reset()
       setFile(null)
       setGameId('')
+      setIssueType('')
       reportIdRef.current = ''
       setStatus('done')
     } catch (err) {
@@ -224,7 +230,7 @@ export default function ReportForm({ games }: ReportFormProps) {
             <span className="report-label">
               ประเภทปัญหา <em>*</em>
             </span>
-            <select name="issueType" required defaultValue="">
+            <select name="issueType" required value={issueType} onChange={(e) => setIssueType(e.currentTarget.value)}>
               <option value="" disabled>
                 — เลือกประเภท —
               </option>
@@ -289,10 +295,20 @@ export default function ReportForm({ games }: ReportFormProps) {
         </label>
 
         <label className="report-field">
-          <span className="report-label">ลิงก์ไฟล์เซฟ</span>
-          <input type="url" name="saveLink" placeholder="https:// … (อัปไฟล์เซฟขึ้น Drive แล้ววางลิงก์)" maxLength={500} />
+          <span className="report-label">
+            ลิงก์ไฟล์เซฟ {needSave && <em>*</em>}
+          </span>
+          <input
+            type="url"
+            name="saveLink"
+            required={needSave}
+            placeholder="https:// … (อัปไฟล์เซฟขึ้น Drive แล้ววางลิงก์)"
+            maxLength={500}
+          />
           <span className="report-hint">
-            ถ้าเป็นบั๊กที่เจอเฉพาะบางจุดของเกม ไฟล์เซฟช่วยให้ตามแก้ได้เร็วขึ้นมาก (เปิดสิทธิ์ให้คนที่มีลิงก์ดาวน์โหลดได้ด้วย)
+            {needSave
+              ? 'เกมค้าง/เกมเด้งต้องแนบเซฟ — เซฟก่อนถึงจุดที่ค้างไม่ไกล แล้ว zip ทั้งโฟลเดอร์เซฟขึ้น Drive ตั้งสิทธิ์ "ทุกคนที่มีลิงก์" ไม่มีเซฟแทบตามแก้ไม่ได้ เพราะต้องเล่นไปถึงจุดนั้นเองก่อน'
+              : 'ถ้าเป็นบั๊กที่เจอเฉพาะบางจุดของเกม ไฟล์เซฟช่วยให้ตามแก้ได้เร็วขึ้นมาก (เปิดสิทธิ์ให้คนที่มีลิงก์ดาวน์โหลดได้ด้วย)'}
           </span>
         </label>
 
