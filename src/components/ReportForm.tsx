@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { SAVE_LINK_ERROR, isSaveLink } from '@/lib/saveLink'
 import { REPORT_ENDPOINT } from '@/lib/site'
 
 // ฟอร์มแจ้งบั๊กม็อดแปลไทย — ยิง POST ไป Google Apps Script Web App ที่เขียนต่อลง Google Sheet
@@ -114,6 +115,14 @@ export default function ReportForm({ games }: ReportFormProps) {
     // honeypot: บอทกรอกทุกช่อง คนไม่เห็นช่องนี้ → ถ้ามีค่าให้ทำเป็นส่งสำเร็จแล้วทิ้งไปเงียบ ๆ
     if (String(data.get('website') || '') !== '') {
       setStatus('done')
+      return
+    }
+
+    // ช่องว่างผ่านได้ตรงนี้ — ประเภทที่บังคับเซฟถูก required ของช่องกันไว้ก่อนแล้ว
+    const saveInput = form.elements.namedItem('saveLink') as HTMLInputElement
+    if (saveInput.value && !isSaveLink(saveInput.value)) {
+      saveInput.setCustomValidity(SAVE_LINK_ERROR)
+      saveInput.reportValidity()
       return
     }
 
@@ -302,8 +311,9 @@ export default function ReportForm({ games }: ReportFormProps) {
             type="url"
             name="saveLink"
             required={needSave}
-            placeholder="https:// … (อัปไฟล์เซฟขึ้น Drive แล้ววางลิงก์)"
+            placeholder="วางลิงก์แชร์จาก Google Drive / MediaFire / MEGA"
             maxLength={500}
+            onInput={(e) => e.currentTarget.setCustomValidity('')}
           />
           <span className="report-hint">
             {needSave
