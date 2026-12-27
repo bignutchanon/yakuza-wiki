@@ -283,7 +283,7 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
               </li>
             ) : (
               <li key={r.key}>
-                <Link href={`/game/${id}/ch/${r.ch.n}`}>
+                <Link href={`/game/${id}/story/#ch-${r.ch.n}`}>
                   <span className="n">{r.ch.n}</span>
                   <span>{r.ch.thai || r.ch.title}</span>
                   {r.ch.thai && <span className="en">{r.ch.title}</span>}

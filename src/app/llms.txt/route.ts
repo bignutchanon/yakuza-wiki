@@ -45,7 +45,7 @@ function buildLlmsTxt(): string {
     '- วิกิภาษาไทยของซีรีส์ Yakuza / Like a Dragon (龍が如く) ของ SEGA / Ryu Ga Gotoku Studio ครอบคลุม ' +
       `${GAMES.length} ภาค รวม Judgment, Lost Judgment และ Like a Dragon: Ishin!`,
   )
-  lines.push('- มีสรุปเนื้อเรื่องแยกรายบททุกภาค, รายการเควสเสริม (substories), ไกด์เล่น, บทความ lore, ข่าว และตารางราคาเกม')
+  lines.push('- มีสรุปเนื้อเรื่องรายบททุกภาค (ทุกบทของภาคอยู่ในหน้าเดียว), รายการเควสเสริม (substories), ไกด์เล่น, บทความ lore, ข่าว และตารางราคาเกม')
   lines.push(
     '- เป็นแหล่งแจก**ม็อดแปลภาษาไทย**ของซีรีส์นี้ที่ผู้จัดทำเว็บแปลเอง — แจกฟรี ติดตั้งบน PC ดูสถานะรายภาคได้ในหัวข้อถัดไป',
   )
@@ -68,10 +68,10 @@ function buildLlmsTxt(): string {
     const mod = modLine(g)
     if (mod) lines.push(`- ${mod}`)
     if (chapters.length) {
-      lines.push(`- สรุปเนื้อเรื่อง ${chapters.length} บท:`)
+      lines.push(`- [สรุปเนื้อเรื่องครบ ${chapters.length} บท](${SITE_URL}/game/${g.id}/story/):`)
       for (const ch of chapters) {
         const label = ch.thai ? `บทที่ ${ch.n} — ${ch.title} / ${ch.thai}` : `บทที่ ${ch.n} — ${ch.title}`
-        lines.push(`  - [${label}](${SITE_URL}/game/${g.id}/ch/${ch.n}/)`)
+        lines.push(`  - [${label}](${SITE_URL}/game/${g.id}/story/#ch-${ch.n})`)
       }
     }
     // หน้าเควสเสริมที่ยังไม่มีรายการ (noindex) ไม่ชี้ไป — ดู game/[id]/substories/page.tsx

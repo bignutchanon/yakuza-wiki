@@ -12,10 +12,10 @@ import { isFirstPaint, markPainted } from '@/lib/firstPaint'
 export default function Template({ children }: { children: ReactNode }) {
   const pathname = usePathname()
 
-  // เลื่อนขึ้นบนสุดทุกครั้งที่เปลี่ยนหน้า (เมนูปิดตัวเองใน Navbar)
+  // เลื่อนขึ้นบนสุดทุกครั้งที่เปลี่ยนหน้า (เมนูปิดตัวเองใน Navbar) — ยกเว้นลิงก์ที่มี #หัวข้อ ให้เบราว์เซอร์เลื่อนไปหัวข้อนั้นเอง
   useEffect(() => {
     markPainted()
-    window.scrollTo(0, 0)
+    if (!window.location.hash) window.scrollTo(0, 0)
   }, [pathname])
 
   return (

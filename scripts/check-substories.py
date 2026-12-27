@@ -6,7 +6,7 @@
   2. เทียบกับตาราง markdown เดิมใน git (ค่าเริ่มต้น: 7b70e55 ก่อนย้ายมาเป็น JSON)
      ทุกเควสในตารางเดิมต้องยังอยู่ครบ ค่าทุกช่องต้องตรงกัน ยกเว้นช่องใน REVISED (ตารางเดิมผ่าน scripts/spelling_fixes.py ก่อนเทียบ)
   3. เทียบกับ HTML ที่ build แล้วใน out/ (ถ้ามี) — ชื่อเควสทุกอันต้องโผล่ในหน้าจริง
-     และบล็อก "เควสเสริมที่เปิดในบทนี้" ในหน้าบทต้องมีจำนวนเท่าที่คำนวณจาก unlock
+     และจำนวนเควสที่บอกท้ายแต่ละบทในหน้ารวมเนื้อเรื่อง (/story/) ต้องเท่าที่คำนวณจาก unlock
 
 ใช้:  python -X utf8 scripts/check-substories.py [--base <git-ref>] [--skip-html]
 คืน exit code 1 ถ้าเจอปัญหา
@@ -176,19 +176,23 @@ def check_html(game: str, quests: list[dict]) -> None:
     if len(facet_values) != len(quests):
         fail(f'{game}: การ์ดที่มี data-facet {len(facet_values)} ใบ ควรเป็น {len(quests)}')
 
-    # หน้าบท: บล็อก "เควสเสริมที่เปิดในบทนี้" ต้องมีทุกบทที่มีเควสผูกอยู่
+    # หน้ารวมเนื้อเรื่อง: ท้ายแต่ละบทต้องบอกจำนวนเควสที่เปิดในบทนั้นตรงกับช่อง unlock (ไม่มีเควส = ไม่มีลิงก์)
     per_chapter: dict[int, int] = {}
     for q in quests:
         for n in {int(m) for m in CHAPTER.findall(q['unlock'])}:
             per_chapter[n] = per_chapter.get(n, 0) + 1
-    for chapter, count in sorted(per_chapter.items()):
-        ch_page = OUT / 'game' / game / 'ch' / str(chapter) / 'index.html'
-        if not ch_page.exists():
-            continue  # เควสอ้างถึงบทที่เว็บยังไม่มีหน้าสรุป
-        ch_body = ch_page.read_text(encoding='utf-8').split('self.__next_f')[0]
-        shown = ch_body.count('ch-side-name')
-        if shown != count:
-            fail(f'{game} บทที่ {chapter}: บล็อกเควสเสริมโชว์ {shown} รายการ ควรเป็น {count}')
+    story = OUT / 'game' / game / 'story' / 'index.html'
+    if not story.exists():
+        fail(f'{game}: ไม่มีหน้า {story}')
+        return
+    story_body = story.read_text(encoding='utf-8').split('self.__next_f')[0]
+    pieces = re.split(r'<section id="ch-(\d+)"', story_body)[1:]
+    for chapter, section in zip(map(int, pieces[::2]), pieces[1::2]):
+        found = re.search(r'เควสเสริมเปิดใหม่ (?:<!-- -->)?(\d+)', section)
+        shown = int(found.group(1)) if found else 0
+        expected = per_chapter.get(chapter, 0)
+        if shown != expected:
+            fail(f'{game} บทที่ {chapter}: หน้ารวมบอกเควสเสริม {shown} เควส ควรเป็น {expected}')
 
 
 def main() -> None:

@@ -44,7 +44,7 @@ function buildLlmsFull(): string {
       push(
         `## ${g.title} — บทที่ ${ch.n}: ${heading}`,
         '',
-        `แหล่งที่มา: ${SITE_URL}/game/${g.id}/ch/${ch.n}/`,
+        `แหล่งที่มา: ${SITE_URL}/game/${g.id}/story/#ch-${ch.n}`,
         '',
         ch.body.trim(),
         '',

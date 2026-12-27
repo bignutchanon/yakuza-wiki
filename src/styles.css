@@ -867,6 +867,22 @@ img { max-width: 100%; height: auto; display: block; }
 .ch-head h1 { margin: 0.2rem 0 0; font-size: 1.9rem; font-style: italic; }
 .ch-head .en-title { color: var(--muted); font-size: 0.95rem; margin-top: 0.2rem; }
 
+/* หน้ารวมเนื้อเรื่อง /game/<id>/story/ — scroll-margin กันหัวบทจมใต้ navbar (sticky) */
+.story-toc, .story-ch { scroll-margin-top: 5rem; }
+.story-ch { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.story-ch .ch-head h2 { margin: 0.2rem 0 0; font-size: 1.6rem; font-style: italic; }
+.story-part {
+  margin-top: 4rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+.story-part + .story-ch { margin-top: 1rem; }
+.story-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 1.5rem; margin-top: 1.6rem; font-size: 0.88rem; }
+.story-foot a:last-child { margin-left: auto; }
+
 .pager {
   display: flex;
   justify-content: space-between;
@@ -1640,35 +1656,18 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .home-guides li span { color: var(--muted); font-size: 0.8rem; }
 
-/* หน้าบท — เควสเสริมที่เปิดในบทนี้ (ดึงจากตารางในไกด์ substories ของภาคเดียวกัน) */
-.ch-side, .ch-more {
+/* หน้ารวมเนื้อเรื่อง — กล่อง "อ่านต่อในภาคนี้" ท้ายหน้า */
+.ch-more {
   border: 1px solid var(--line);
   background: var(--bg-card);
   border-radius: 10px;
   padding: 1rem 1.2rem;
   margin: 2rem 0 0;
 }
-.ch-side h2, .ch-more h2 {
+.ch-more h2 {
   margin: 0 0 0.5rem;
   font-size: 1rem;
 }
-.ch-side-note { margin: 0 0 0.9rem; font-size: 0.85rem; color: var(--muted); }
-.ch-side-list { list-style: none; margin: 0; padding: 0; }
-.ch-side-list li {
-  padding: 0.6rem 0;
-  border-top: 1px solid var(--line);
-}
-.ch-side-list li:first-child { border-top: 0; padding-top: 0; }
-.ch-side-name { font-weight: 600; font-size: 0.94rem; }
-.ch-side-no {
-  display: inline-block;
-  min-width: 1.7rem;
-  color: var(--muted);
-  font-size: 0.82rem;
-}
-.ch-side-meta { font-size: 0.82rem; color: var(--muted); margin-top: 0.15rem; }
-.ch-side-sum { font-size: 0.89rem; line-height: 1.65; margin-top: 0.3rem; }
-.ch-side-more { display: inline-block; margin-top: 0.9rem; font-size: 0.88rem; }
 .ch-more ul { margin: 0; padding-left: 1.1rem; }
 .ch-more li { font-size: 0.9rem; line-height: 1.8; color: var(--muted); }
 .ch-more li a { color: var(--text); }

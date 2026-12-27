@@ -49,9 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // หน้าเกมเปลี่ยนจริงเมื่อม็อดออกเวอร์ชันใหม่ (ปุ่มดาวน์โหลด/หมายเหตุเวอร์ชัน) จึงใช้ mod.updated เป็น lastmod
     entries.push(entry(`${SITE_URL}/game/${g.id}/`, at(g.mod.updated ?? g.mod.beta?.updated)))
     const { chapters, substories, guide } = contentFor(g.id)
-    for (const ch of chapters) {
-      entries.push(entry(`${SITE_URL}/game/${g.id}/ch/${ch.n}/`))
-    }
+    if (chapters.length) entries.push(entry(`${SITE_URL}/game/${g.id}/story/`))
     // หน้าเควสเสริมที่ยังไม่มีรายการ (noindex) ไม่ลง sitemap — ดู game/[id]/substories/page.tsx
     if (substories && substoryDataFor(g.id)) entries.push(entry(`${SITE_URL}/game/${g.id}/substories/`))
     if (guide) entries.push(entry(`${SITE_URL}/game/${g.id}/guide/`))

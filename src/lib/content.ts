@@ -233,45 +233,8 @@ export const gamePrices: Prices | null = prices
 // re-export เพื่อความเข้ากันได้กับโค้ดเดิมที่ import thaiDate จาก loader.js
 export { thaiDate }
 
-// --- เควสเสริมที่ผูกกับบท -------------------------------------------------
-// รายการเควสเสริมของแต่ละภาคอยู่ใน src/data/substories/<gameId>.json (ดู lib/substories.ts)
-// ช่อง "ปลดล็อก" ของแต่ละเควสมักระบุบทที่เควสเปิด เช่น "บทที่ 4 · ชื่อเสียง 20+"
-// ดึงเลขบทออกมาผูกกลับไปที่หน้าบทนั้น ทำให้หน้าบทบอกได้ว่า "ถึงบทนี้แล้วมีเควสเสริมอะไรเปิดให้เล่นบ้าง"
-// โดยไม่ต้องเขียนข้อมูลซ้ำในสองที่
-
-export interface SubstoryRef {
-  /** เลขลำดับในตาราง (คงเป็น string เพราะบางภาคใช้เลขผสมอักษร) */
-  no: string
-  name: string
-  place: string
-  unlock: string
-  summary: string
-}
-
-// gameId → เลขบท → เควสที่เปิดในบทนั้น (คำนวณครั้งเดียวตอน build เหมือนเนื้อหาอื่น)
-const substoryIndex: Record<string, Map<number, SubstoryRef[]>> = {}
-for (const gameId of Object.keys(byGame)) {
-  const data = substoryDataFor(gameId)
-  if (!data) continue
-  const map = new Map<number, SubstoryRef[]>()
-  for (const quest of data.quests) {
-    const chapters = [...new Set([...quest.unlock.matchAll(/บทที่\s*(\d+)/g)].map((m) => Number(m[1])))]
-    if (chapters.length === 0) continue
-    const row: SubstoryRef = {
-      no: quest.n,
-      name: quest.name,
-      place: quest.place,
-      unlock: quest.unlock,
-      summary: quest.summary,
-    }
-    for (const n of chapters) {
-      const list = map.get(n) ?? []
-      list.push(row)
-      map.set(n, list)
-    }
-  }
-  substoryIndex[gameId] = map
-}
-
-export const substoriesForChapter = (gameId: string, n: number): SubstoryRef[] =>
-  substoryIndex[gameId]?.get(n) ?? []
+// จำนวนเควสเสริมที่เปิดในบทนั้น — นับจากช่อง "ปลดล็อก" ใน src/data/substories/<gameId>.json เช่น "บทที่ 4 · ชื่อเสียง 20+"
+export const substoryCountForChapter = (gameId: string, n: number): number =>
+  (substoryDataFor(gameId)?.quests ?? []).filter((q) =>
+    [...q.unlock.matchAll(/บทที่\s*(\d+)/g)].some((m) => Number(m[1]) === n),
+  ).length

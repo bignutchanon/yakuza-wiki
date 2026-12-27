@@ -47,11 +47,11 @@ interface ChapterArtProps {
   n: number
 }
 
-// รูปเปิดหัวบท — เลือกสกรีนช็อตแบบวนตามเลขบท (ภาพประกอบบรรยากาศ ไม่ใช่ฉากของบทนั้นตรง ๆ)
+// รูปเปิดหัวบทในหน้า /game/<id>/story/ — ภาพประกอบบรรยากาศ ไม่ใช่ฉากของบทนั้นตรง ๆ
+// ทุกบทอยู่หน้าเดียวกัน จึงใช้ภาพละครั้ง บทที่เกินจำนวนภาพของภาคนั้นไม่มีรูป
 export function ChapterArt({ game, n }: ChapterArtProps) {
-  const list = screenshotMap[game.id] || []
-  if (!list.length) return null
-  const src = list[(n - 1) % list.length]
+  const src = screenshotMap[game.id]?.[n - 1]
+  if (!src) return null
   return (
     <div className="ch-art">
       <img src={src} alt={`ภาพประกอบจาก ${game.title}`} loading="lazy" {...STEAM_SHOT_SIZE} />
