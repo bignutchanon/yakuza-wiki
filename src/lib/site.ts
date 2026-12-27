@@ -21,13 +21,13 @@ export const GITHUB_SPONSORS_URL = ''
  * แผงลอย Shopee affiliate (ขวา) + QR สนับสนุนผู้แปล (ซ้าย) ในหน้าแรก/หน้าเกม — false = ซ่อนทั้งคู่
  * และหัวข้อ Shopee ใน /privacy + ประโยคใน /about ซ่อนตาม (SHOPEE_LIVE ใน src/data/shopee.ts)
  * รวมถึงลิงก์ "เลี้ยงกาแฟ" ใน footer (layout.tsx) และเมนู "♥ สนับสนุน" (Navbar)
- * 5 ธ.ค. 2026 เจ้าของสั่งซ่อนจนกว่า AdSense ผ่านรีวิว → ผ่านแล้วเปลี่ยนเป็น true · หน้า /support ยังเปิดได้และมี QR ตามเดิม
+ * ซ่อนไว้ 5–27 ธ.ค. 2026 ระหว่างรีวิว AdSense รอบ 5 แล้วยังไม่ผ่าน → เจ้าของสั่งเปิดกลับ · หน้า /support เปิดได้เสมอไม่ว่าค่าไหน
  */
-export const SIDE_PANELS_ENABLED = false
+export const SIDE_PANELS_ENABLED = true
 /**
  * ข่าวโปรแกรมช่วยเล่น (tag โปรแกรมช่วยเล่น) — false = noindex + ไม่ลง sitemap/llms.txt + ไม่ขึ้นแถบ "ข่าวล่าสุด" หน้าแรก
  * ข่าวยังอยู่ในหน้า /news/ และเปิดอ่านได้ · ปุ่มโปรแกรมช่วยเล่นในหน้าเกมไม่เกี่ยว
- * 5 ธ.ค. 2026 ปิดไว้ระหว่างขอรีวิว AdSense รอบ 5 (ข่าวกลุ่มนี้สั้นและซ้ำกันสูง) → ผ่านแล้วเปลี่ยนเป็น true
+ * ปิดตั้งแต่ 5 ธ.ค. 2026 เพราะข่าวกลุ่มนี้สั้นและซ้ำกันสูง · รีวิว AdSense รอบ 5 ไม่ผ่าน (23 ธ.ค.) → คงปิดไว้ ผ่านแล้วค่อยเปลี่ยนเป็น true
  */
 export const TRAINER_NEWS_INDEXED = false
 /** Google Tag Manager container — สคริปต์ใน layout.tsx อ่านค่านี้ ว่างไว้ = ไม่โหลด GTM */
