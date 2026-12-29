@@ -405,11 +405,12 @@ export const GAMES: Game[] = [
       'คิริวแกล้งตายและกลายเป็นสายลับนาม "โจริว" — เรื่องราวที่เกิดขึ้นคู่ขนานกับภาค 7 และปูทางสู่ Infinite Wealth',
     mod: {
       status: 'released',
-      url: 'https://github.com/bignutchanon/like-a-dragon-gaiden-thai-mod/releases/download/v1.0.3/LikeADragonGaiden-Thai-v1.0.3.zip',
+      url: 'https://github.com/bignutchanon/like-a-dragon-gaiden-thai-mod/releases/download/v1.1.0/LikeADragonGaiden-Thai-v1.1.0.zip',
       nexus: 'https://www.nexusmods.com/likeadragongaiden/mods/533',
-      note: 'v1.0.3 (24 ส.ค. 2026) — แก้ซับไตเติลในคัตซีนที่กลายเป็นภาษาอังกฤษใน v1.0.2',
-      version: 'v1.0.3',
-      updated: '2026-08-24',
+      note: 'v1.1.0 (30 ธ.ค. 2026) — โลโก้ การ์ดชื่อบท และป้ายในมินิเกมเป็นไทย + เกลาบทใหม่กว่า 10,000 ข้อความ · มีไฟล์เพิ่มเป็น 3 ไฟล์ สำรอง ui.aston.en.par ของเดิมก่อนวางทับ',
+      version: 'v1.1.0',
+      updated: '2026-12-30',
+      changes: ['โลโก้หน้าเข้าเกม การ์ดชื่อบท การ์ดชื่อตัวละคร และป้ายในมินิเกมเป็นไทย รวม 115 รูป', 'ข้อความบอกสถานที่/เวลา และป้ายชื่อศัตรูบนจอเป็นไทย', 'เกลาบทใหม่กว่า 10,000 ข้อความ และแก้สรรพนามกับคำลงท้ายให้ตรงกับคนพูด', 'เขียนเป้าหมายภารกิจและเรื่องย่อประจำบทใหม่'],
     },
   },
   {
